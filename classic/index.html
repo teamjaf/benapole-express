@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Benapole Express · বেনাপোল এক্সপ্রেস</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="view" aria-label="Game view"></canvas>
+
+  <section id="hud" hidden>
+    <div class="meter h">
+      <b>আপা <i>Apa</i></b>
+      <div class="bar hp" role="img" aria-label="Prestige"><span id="hp"></span><em>Prestige <u id="hpn">100</u></em></div>
+      <div class="bar pw"><span id="pwh"></span></div>
+    </div>
+    <div class="route">
+      <div class="track"><span id="trip"></span><i id="pin"></i></div>
+      <ol><li>Bongaon</li><li>Benapole</li><li>Godkhali</li><li>Jashore</li></ol>
+    </div>
+    <div class="meter j">
+      <b>জনতা <i>Janata</i></b>
+      <div class="bar pw big"><span id="pwj"></span><em>Michil power</em></div>
+    </div>
+    <div class="tools">
+      <button id="mute" type="button">Sound on</button>
+      <button id="pause" type="button">Pause</button>
+    </div>
+  </section>
+  <div id="pads" hidden></div>
+
+  <section id="menu" class="screen">
+    <h1><span lang="bn">বেনাপোল এক্সপ্রেস</span><small>Benapole Express</small></h1>
+    <p class="lede">Apa wants to come home by road. She has a boat on wheels. The road has eggs.</p>
+    <div class="cards">
+      <button class="card h" type="button" data-role="h">
+        <canvas width="440" height="250"></canvas>
+        <strong>Bring her through</strong>
+        <span>Play Apa’s supporters. Dodge, throw mishti, and reach Jashore.</span>
+      </button>
+      <button class="card j" type="button" data-role="j">
+        <canvas width="440" height="250"></canvas>
+        <strong>Stop the boat</strong>
+        <span>Play the Janata. Throw eggs and chappals, and send her to court.</span>
+      </button>
+    </div>
+    <div class="row">
+      <div class="levels" role="radiogroup" aria-label="Difficulty">
+        <button type="button" role="radio" data-level="0">Halka <small>easy</small></button>
+        <button type="button" role="radio" data-level="1">Jhal <small>normal</small></button>
+        <button type="button" role="radio" data-level="2">Naga <small>hard</small></button>
+      </div>
+      <button id="duo" type="button" class="plain">Two players, one screen</button>
+    </div>
+    <p class="fine">Cartoon satire. Nobody is harmed except one boat’s paint job.</p>
+  </section>
+
+  <section id="how" class="screen veil" hidden>
+    <div class="panel"><h2 id="howT"></h2><div id="howB"></div><button id="go" type="button" class="main">Start the engine</button></div>
+  </section>
+  <section id="paused" class="screen veil" hidden>
+    <div class="panel"><h2>Cha break</h2><button id="resume" type="button" class="main">Keep going</button><button type="button" class="plain toMenu">Quit to menu</button></div>
+  </section>
+  <section id="end" class="screen side" hidden>
+    <div class="panel"><h2 id="endT"></h2><p id="endP"></p><dl id="endS"></dl>
+      <button id="again" type="button" class="main">Play again</button>
+      <button id="swap" type="button" class="plain">Switch sides</button>
+      <button type="button" class="plain toMenu">Menu</button></div>
+  </section>
+  <p id="turn">Turn your phone sideways for a bigger road.</p>
+</main>
+<script src="js/sim.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

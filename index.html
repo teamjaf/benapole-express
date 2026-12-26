@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Benapole Express · বেনাপোল এক্সপ্রেস</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body data-mode="load">
+<canvas id="view" aria-label="Game view"></canvas>
+<div id="world"></div>
+<svg id="lens" viewBox="0 0 200 160" aria-hidden="true"><path d="M96 12c18-9 27 11 45 8s30 13 24 30 20 27 8 44-30 6-38 22 6 32-8 34-13-24-28-26-22 18-38 11-4-27-17-37S14 80 20 62s26-12 34-26 23-15 42-24z" fill="#fff8e6" fill-opacity=".93"/><ellipse cx="98" cy="74" rx="33" ry="30" fill="#ffae17"/><ellipse cx="87" cy="62" rx="9" ry="6" fill="#fff" fill-opacity=".75"/></svg>
+
+<section id="hud" class="play">
+  <div class="prestige"><b>আপার মান-সম্মান</b><div class="bar"><i id="hp"></i></div><small>Prestige <span id="hpn">100</span></small></div>
+  <div class="route"><div class="line"><i id="trip"></i><em id="pin"></em></div><ol><li style="left:0">Bongaon</li><li style="left:24.8%">Benapole</li><li style="left:54%">Godkhali</li><li style="left:100%">Jashore</li></ol></div>
+  <div class="corner"><button id="mute" type="button">Sound on</button><button id="pause" type="button">Pause</button></div>
+  <div class="speed"><strong id="kmh">0</strong> km/h</div>
+</section>
+<div id="pads" class="play"></div>
+
+<section id="menu" class="screen">
+  <header><h1 lang="bn">বেনাপোল এক্সপ্রেস</h1><p>Apa wants to come home by road. She has a boat on wheels. The road has eggs.</p></header>
+  <div class="sides">
+    <button type="button" data-role="h"><b>Bring her through</b><span>Drive Apa’s nouka from Bongaon to Jashore. Dodge eggs, throw mishti.</span></button>
+    <button type="button" data-role="j"><b>Stop the boat</b><span>Chase with the Janata pickup. Egg the nouka and send Apa to court.</span></button>
+  </div>
+  <footer><div class="levels" role="radiogroup" aria-label="Difficulty"><button type="button" role="radio" data-level="0">Halka <small>easy</small></button><button type="button" role="radio" data-level="1">Jhal <small>normal</small></button><button type="button" role="radio" data-level="2">Naga <small>hard</small></button></div><button type="button" id="duo">Two players</button><a href="classic/">2D version</a> <a href="credits.html">Credits</a></footer>
+</section>
+<section id="how" class="screen"><h2 id="howT"></h2><div id="howB"></div><button id="go" type="button" class="main">Start the engine</button></section>
+<section id="paused" class="screen"><h2>Cha break</h2><div class="acts"><button id="resume" type="button" class="main">Keep going</button><button type="button" class="toMenu">Quit to menu</button></div></section>
+<section id="over" class="screen"><h2 id="endT"></h2><p id="endP"></p><dl id="endS"></dl><div class="acts"><button id="again" type="button" class="main">Play again</button><button id="swap" type="button">Switch sides</button><button type="button" class="toMenu">Menu</button></div></section>
+<section id="load"><h1 lang="bn">বেনাপোল এক্সপ্রেস</h1><div class="bar"><i id="lb"></i></div><p id="lt">Loading the road</p><small class="ph">Photo: the real border road at Petrapole, by Biswarup Ganguly, CC BY 3.0</small></section>
+<p id="turn">Turn your phone sideways for a wider road</p>
+<script src="src/audio.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
